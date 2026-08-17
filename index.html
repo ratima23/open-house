@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ระบบบันทึกข้อมูล Open House คณะไอที</title>
+    <!-- โหลด Tailwind CSS สำหรับการจัดการความสวยงาม -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- โหลด Chart.js สำหรับการแสดงผลกราฟ -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <!-- ตั้งค่าฟอนต์ภาษาไทย -->
+    <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Prompt', sans-serif;
+            background-color: #f3f4f6;
+        }
+    </style>
+</head>
+<body class="text-gray-800">
+
+    <nav class="bg-blue-600 p-4 text-white shadow-md">
+        <div class="container mx-auto flex justify-between items-center">
+            <h1 class="text-2xl font-bold">Open House คณะไอที</h1>
+            <div class="space-x-4">
+                <button onclick="showSection('formSection')" class="hover:text-blue-200">ลงทะเบียน</button>
+                <button onclick="showSection('dashboardSection')" class="hover:text-blue-200">Dashboard</button>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container mx-auto p-4 mt-6">
+
+        <section id="formSection" class="max-w-2xl mx-auto bg-white p-8 rounded-lg shadow-lg">
+            <h2 class="text-2xl font-semibold text-center text-blue-600 mb-6">ลงทะเบียนเข้าร่วมงาน</h2>
+            
+            <form id="studentForm" onsubmit="handleFormSubmit(event)" class="space-y-4">
+                
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                    <!-- คำนำหน้า -->
+                    <div>
+                        <label class="block text-sm font-medium mb-1">คำนำหน้า <span class="text-red-500">*</span></label>
+                        <select id="prefix" required class="w-full border border-gray-300 rounded-md p-2 focus:ring-blue-500 focus:border-blue-500">
+                            <option value="">เลือกคำนำหน้า</option>
+                            <option value="นาย">นาย</option>
+                            <option value="นางสาว">นางสาว</option>
+                            <option value="นาง">นาง</option>
+                        </select>
+                    </div>
+                    
+                    <!-- ชื่อ-นามสกุล -->
+                    <div class="md:col-span-2">
+                        <label class="block text-sm font-medium mb-1">ชื่อ-นามสกุล <span class="text-red-500">*</span></label>
+                        <input type="text" id="fullName" required placeholder="เช่น สมชาย ใจดี" class="w-full border border-gray-300 rounded-md p-2 focus:ring-blue-500 focus:border-blue-500">
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <!-- เพศ -->
+                    <div>
+                        <label class="block text-sm font-medium mb-1">เพศ <span class="text-red-500">*</span></label>
+                        <select id="gender" required class="w-full border border-gray-300 rounded-md p-2 focus:ring-blue-500 focus:border-blue-500">
+                            <option value="">เลือกเพศ</option>
+                            <option value="ชาย">ชาย</option>
+                            <option value="หญิง">หญิง</option>
+                            <option value="อื่นๆ">อื่นๆ</option>
+                        </select>
+                    </div>
+
+                    <!-- อายุ -->
+                    <div>
+                        <label class="block text-sm font-medium mb-1">อายุ (ปี) <span class="text-red-500">*</span></label>
+                        <input type="number" id="age" required min="10" max="99" class="w-full border border-gray-300 rounded-md p-2 focus:ring-blue-500 focus:border-blue-500">
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <!-- ระดับชั้น -->
+                    <div>
+                        <label class="block text-sm font-medium mb-1">ระดับชั้น <span class="text-red-500">*</span></label>
+                        <select id="grade" required class="w-full border border-gray-300 rounded-md p-2 focus:ring-blue-500 focus:border-blue-500">
+                            <option value="">เลือกระดับชั้น</option>
+                            <option value="ม.4">ม.4</option>
+                            <option value="ม.5">ม.5</option>
+                            <option value="ม.6">ม.6</option>
+                            <option value="ปวช.">ปวช.</option>
+                            <option value="ปวส.">ปวส.</option>
+                            <option value="อื่นๆ">อื่นๆ</option>
+                        </select>
+                    </div>
+
+                    <!-- ชื่อโรงเรียน -->
+                    <div>
+                        <label class="block text-sm font-medium mb-1">ชื่อโรงเรียน <span class="text-red-500">*</span></label>
+                        <input type="text" id="school" required class="w-full border border-gray-300 rounded-md p-2 focus:ring-blue-500 focus:border-blue-500">
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <!-- เบอร์โทรศัพท์ -->
+                    <div>
+                        <label class="block text-sm font-medium mb-1">เบอร์โทรศัพท์ <span class="text-red-500">*</span></label>
+                        <input type="tel" id="phone" required pattern="[0-9]{10}" placeholder="08XXXXXXXX" class="w-full border border-gray-300 rounded-md p-2 focus:ring-blue-500 focus:border-blue-500">
+                    </div>
+
+                    <!-- LineID -->
+                    <div>
+                        <label class="block text-sm font-medium mb-1">Line ID</label>
+                        <input type="text" id="lineId" class="w-full border border-gray-300 rounded-md p-2 focus:ring-blue-500 focus:border-blue-500">
+                    </div>
+                </div>
+
+                <!-- สาขาวิชาที่สนใจ -->
+                <div>
+                    <label class="block text-sm font-medium mb-2">สาขาวิชาที่สนใจของคณะไอที <span class="text-red-500">*</span></label>
+                    <div class="space-y-2 bg-gray-50 p-4 rounded-md border border-gray-200">
+                        <label class="flex items-center space-x-2 cursor-pointer">
+                            <input type="radio" name="major" value="เทคโนโลยีธุรกิจดิจิทัล" required class="text-blue-600 focus:ring-blue-500 h-4 w-4">
+                            <span>เทคโนโลยีธุรกิจดิจิทัล</span>
+                        </label>
+                        <label class="flex items-center space-x-2 cursor-pointer">
+                            <input type="radio" name="major" value="เทคโนโลยีสารสนเทศและนวัตกรรมดิจิทัล" class="text-blue-600 focus:ring-blue-500 h-4 w-4">
+                            <span>เทคโนโลยีสารสนเทศและนวัตกรรมดิจิทัล</span>
+                        </label>
+                        <label class="flex items-center space-x-2 cursor-pointer">
+                            <input type="radio" name="major" value="ดิจิทัลมีเดียอาร์ต" class="text-blue-600 focus:ring-blue-500 h-4 w-4">
+                            <span>ดิจิทัลมีเดียอาร์ต</span>
+                        </label>
+                        <label class="flex items-center space-x-2 cursor-pointer">
+                            <input type="radio" name="major" value="วิศวกรรมความปลอดภัย" class="text-blue-600 focus:ring-blue-500 h-4 w-4">
+                            <span>วิศวกรรมความปลอดภัย</span>
+                        </label>
+                        <label class="flex items-center space-x-2 cursor-pointer">
+                            <input type="radio" name="major" value="ไม่สนใจ" class="text-blue-600 focus:ring-blue-500 h-4 w-4">
+                            <span>ไม่สนใจ</span>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- ปุ่ม Submit -->
+                <div class="pt-4 text-center">
+                    <button type="submit" class="w-full md:w-auto px-8 py-3 bg-blue-600 text-white font-semibold rounded-lg hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 transition-colors">
+                        บันทึกข้อมูล
+                    </button>
+                </div>
+            </form>
+            
+            <!-- แจ้งเตือนเมื่อบันทึกสำเร็จ -->
+            <div id="successMessage" class="hidden mt-4 p-4 bg-green-100 text-green-700 border border-green-400 rounded-md text-center">
+                บันทึกข้อมูลสำเร็จ! ขอบคุณที่ให้ความสนใจ
+            </div>
+        </section>
+
+        <section id="dashboardSection" class="hidden space-y-6">
+            <h2 class="text-2xl font-bold text-gray-800 mb-6">Dashboard สรุปข้อมูลผู้เข้าร่วม</h2>
+            
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                
+                <!-- การ์ดแสดงกราฟ -->
+                <div class="bg-white p-6 rounded-lg shadow-lg">
+                    <h3 class="text-lg font-semibold mb-4 text-center">สัดส่วนสาขาวิชาที่นักเรียนสนใจ</h3>
+                    <!-- พื้นที่สำหรับแสดงกราฟ -->
+                    <div class="w-full max-w-md mx-auto aspect-square">
+                        <canvas id="majorChart"></canvas>
+                    </div>
+                    <!-- ข้อความเมื่อไม่มีข้อมูล -->
+                    <div id="noDataMessage" class="text-center text-gray-500 mt-4 hidden">
+                        ยังไม่มีข้อมูลสำหรับการแสดงกราฟ
+                    </div>
+                </div>
+                
+                <!-- การ์ดสรุปตัวเลข -->
+                <div class="bg-white p-6 rounded-lg shadow-lg flex flex-col justify-center">
+                    <div class="grid grid-cols-2 gap-4 text-center">
+                        <div class="p-4 bg-blue-50 rounded-lg">
+                            <p class="text-sm text-blue-600 font-semibold mb-1">ผู้ลงทะเบียนทั้งหมด</p>
+                            <p id="totalStudents" class="text-4xl font-bold text-blue-800">0</p>
+                            <p class="text-xs text-gray-500 mt-1">คน</p>
+                        </div>
+                        <div class="p-4 bg-green-50 rounded-lg">
+                            <p class="text-sm text-green-600 font-semibold mb-1">สนใจเรียนคณะไอที</p>
+                            <p id="interestedStudents" class="text-4xl font-bold text-green-800">0</p>
+                            <p class="text-xs text-gray-500 mt-1">คน</p>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- ตารางแสดงรายชื่อ (ส่วนเสริมเพื่อให้เห็นข้อมูลดิบ) -->
+            <div class="bg-white p-6 rounded-lg shadow-lg overflow-x-auto">
+                <h3 class="text-lg font-semibold mb-4">รายชื่อผู้ลงทะเบียนล่าสุด</h3>
+                <table class="min-w-full divide-y divide-gray-200 text-sm">
+                    <thead class="bg-gray-50">
+                        <tr>
+                            <th class="px-6 py-3 text-left font-medium text-gray-500 uppercase tracking-wider">ชื่อ-สกุล</th>
+                            <th class="px-6 py-3 text-left font-medium text-gray-500 uppercase tracking-wider">โรงเรียน</th>
+                            <th class="px-6 py-3 text-left font-medium text-gray-500 uppercase tracking-wider">ระดับชั้น</th>
+                            <th class="px-6 py-3 text-left font-medium text-gray-500 uppercase tracking-wider">สาขาที่สนใจ</th>
+                        </tr>
+                    </thead>
+                    <tbody id="studentsTableBody" class="bg-white divide-y divide-gray-200">
+                        <!-- ข้อมูลจะถูกเติมด้วย JavaScript -->
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+    </div>
+
+    <script>
+        // Array สำหรับเก็บข้อมูลนักเรียน
+        let studentsData = [];
+        
+        // ตัวแปรสำหรับเก็บ instance ของกราฟ
+        let majorChartInstance = null;
+
+        // รายชื่อสาขาและสีสำหรับกราฟ
+        const majorsList = [
+            "เทคโนโลยีธุรกิจดิจิทัล",
+            "เทคโนโลยีสารสนเทศและนวัตกรรมดิจิทัล",
+            "ดิจิทัลมีเดียอาร์ต",
+            "วิศวกรรมความปลอดภัย",
+            "ไม่สนใจ"
+        ];
+        
+        const chartColors = [
+            '#3b82f6', // Blue
+            '#10b981', // Green
+            '#8b5cf6', // Purple
+            '#f59e0b', // Yellow
+            '#ef4444'  // Red
+        ];
+
+        // ฟังก์ชันสลับหน้าไปมาระหว่าง Form และ Dashboard
+        function showSection(sectionId) {
+            document.getElementById('formSection').classList.add('hidden');
+            document.getElementById('dashboardSection').classList.add('hidden');
+            
+            document.getElementById(sectionId).classList.remove('hidden');
+
+            // ถ้าเปิดหน้า Dashboard ให้ทำการอัปเดตกราฟและข้อมูล
+            if(sectionId === 'dashboardSection') {
+                updateDashboard();
+            }
+        }
+
+        // ฟังก์ชันจัดการเมื่อกดปุ่ม Submit ฟอร์ม
+        function handleFormSubmit(event) {
+            event.preventDefault(); // ป้องกันการโหลดหน้าใหม่
+
+            // ดึงข้อมูลจากฟอร์ม
+            const newStudent = {
+                prefix: document.getElementById('prefix').value,
+                fullName: document.getElementById('fullName').value,
+                gender: document.getElementById('gender').value,
+                age: document.getElementById('age').value,
+                grade: document.getElementById('grade').value,
+                school: document.getElementById('school').value,
+                phone: document.getElementById('phone').value,
+                lineId: document.getElementById('lineId').value,
+                // ดึงค่า radio button ที่ถูกเลือก
+                major: document.querySelector('input[name="major"]:checked').value 
+            };
+
+            // บันทึกข้อมูลลง Array
+            studentsData.push(newStudent);
+
+            // แสดงข้อความสำเร็จ
+            const successMsg = document.getElementById('successMessage');
+            successMsg.classList.remove('hidden');
+            
+            // ล้างข้อมูลในฟอร์ม
+            document.getElementById('studentForm').reset();
+
+            // ซ่อนข้อความสำเร็จหลังจาก 3 วินาที
+            setTimeout(() => {
+                successMsg.classList.add('hidden');
+            }, 3000);
+        }
+
+        // ฟังก์ชันอัปเดตหน้า Dashboard
+        function updateDashboard() {
+            updateSummaryCards();
+            updateChart();
+            updateTable();
+        }
+
+        // อัปเดตตัวเลขสรุปผล
+        function updateSummaryCards() {
+            const total = studentsData.length;
+            const interested = studentsData.filter(s => s.major !== 'ไม่สนใจ').length;
+            
+            document.getElementById('totalStudents').innerText = total;
+            document.getElementById('interestedStudents').innerText = interested;
+        }
+
+        // อัปเดตกราฟ Chart.js
+        function updateChart() {
+            const ctx = document.getElementById('majorChart').getContext('2d');
+            const noDataMsg = document.getElementById('noDataMessage');
+            const canvas = document.getElementById('majorChart');
+
+            // นับจำนวนคนในแต่ละสาขา
+            let majorCounts = [0, 0, 0, 0, 0]; 
+            
+            studentsData.forEach(student => {
+                const index = majorsList.indexOf(student.major);
+                if (index !== -1) {
+                    majorCounts[index]++;
+                }
+            });
+
+            // ตรวจสอบว่ามีข้อมูลหรือไม่
+            const hasData = majorCounts.some(count => count > 0);
+
+            if (!hasData) {
+                // ถ้าไม่มีข้อมูล ซ่อน canvas แสดงข้อความ
+                canvas.style.display = 'none';
+                noDataMsg.classList.remove('hidden');
+                return;
+            } else {
+                // มีข้อมูล แสดง canvas ซ่อนข้อความ
+                canvas.style.display = 'block';
+                noDataMsg.classList.add('hidden');
+            }
+
+            // ทำลายกราฟเก่าถ้ามี เพื่อสร้างใหม่ (ป้องกันกราฟซ้อนทับกัน)
+            if (majorChartInstance) {
+                majorChartInstance.destroy();
+            }
+
+            // สร้างกราฟ Doughnut (คล้าย Pie Chart แต่มีรูตรงกลาง)
+            majorChartInstance = new Chart(ctx, {
+                type: 'doughnut',
+                data: {
+                    labels: majorsList,
+                    datasets: [{
+                        data: majorCounts,
+                        backgroundColor: chartColors,
+                        borderWidth: 1
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            position: 'bottom',
+                            labels: {
+                                font: {
+                                    family: "'Prompt', sans-serif"
+                                }
+                            }
+                        }
+                    }
+                }
+            });
+        }
+
+        // อัปเดตข้อมูลในตาราง
+        function updateTable() {
+            const tbody = document.getElementById('studentsTableBody');
+            tbody.innerHTML = ''; // ล้างข้อมูลเดิม
+
+            // นำข้อมูลใหม่มาสร้างเป็นแถวในตารางเรียงจากใหม่สุดไปเก่าสุด
+            const reversedData = [...studentsData].reverse();
+
+            if (reversedData.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="4" class="px-6 py-4 text-center text-gray-500">ยังไม่มีข้อมูลผู้ลงทะเบียน</td></tr>';
+                return;
+            }
+
+            reversedData.forEach(student => {
+                const row = document.createElement('tr');
+                row.innerHTML = `
+                    <td class="px-6 py-4 whitespace-nowrap">${student.prefix} ${student.fullName}</td>
+                    <td class="px-6 py-4 whitespace-nowrap">${student.school}</td>
+                    <td class="px-6 py-4 whitespace-nowrap">${student.grade}</td>
+                    <td class="px-6 py-4 whitespace-nowrap">
+                        <span class="${student.major === 'ไม่สนใจ' ? 'text-red-500' : 'text-blue-600'}">
+                            ${student.major}
+                        </span>
+                    </td>
+                `;
+                tbody.appendChild(row);
+            });
+        }
+
+    </script>
+</body>
+</html>
